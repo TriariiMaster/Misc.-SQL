@@ -1,0 +1,41 @@
+SELECT
+    FORMAT(Mth, 'yyyy-MM') AS Month,
+    Location,
+    SUM(Units) AS TotalQuantity
+
+FROM InvTable
+
+WHERE Mth >= '2026-01-01'
+      and Location in (‘Site1’,’Site2’,’Site3’)
+      and Material = 'Testing'
+      and TransactionType = ‘Use'
+      and FinMaterial Not Like '%Variable%'
+
+GROUP BY
+    FORMAT(Mth, 'yyyy-MM'),
+    Location
+
+ORDER BY
+    Month,
+    Location;
+
+ 
+
+SELECT
+  FORMAT(Mth, 'yyyy-MM') AS Month,
+  GeneralLedgerAccount,
+  SUM(Amount) AS TotalQuantity
+
+FROM GeneralLedgerTable
+
+WHERE Mth >= '2026-01-01'
+      and GeneralLedgerAccount in (‘Account1’,’Account2’,’Account3’)
+      and Type = 'Production’
+
+GROUP BY
+    FORMAT(Mth, 'yyyy-MM'),
+    GeneralLedgerAccount
+
+ORDER BY
+    Month,
+    GeneralLedgerAccount
